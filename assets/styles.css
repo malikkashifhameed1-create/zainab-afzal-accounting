@@ -172,3 +172,12 @@ padding-top:30px;padding-bottom:30px;text-align:center}
 @media(prefers-reduced-motion:reduce){
 .js .reveal{opacity:1;transform:none;transition:none}
 .portrait-card,.hero-glow{animation:none}.hero-bg{transform:none}}
+
+/* Banner hero: portrait set into wide navy banner */
+.hero{padding:56px 0 52px}
+.hero-grid{grid-template-columns:1.5fr .72fr;gap:44px}
+.portrait-card{max-width:330px;justify-self:end;border:2px solid rgba(201,162,39,.55);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.portrait-card img{aspect-ratio:4/4.6;object-position:center 18%}
+.portrait-plate{padding:30px 18px 14px}
+.portrait-plate strong{font-size:1.12rem}
+@media(max-width:900px){.hero{padding:44px 0 40px}.portrait-card{max-width:220px;justify-self:start}}
