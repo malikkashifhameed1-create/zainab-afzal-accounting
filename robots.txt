@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zainab-afzal-accounting.pages.dev/sitemap.xml
