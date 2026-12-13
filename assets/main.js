@@ -1,5 +1,4 @@
-/* Zainab Afzal website — plain JS: nav, form, reveal-on-scroll, counters,
-   hero parallax, sticky-header shadow. No libraries. */
+/* Zainab Afzal website v4 — plain JS: overlay menu, reveal, counters, form. */
 (function () {
   "use strict";
   document.documentElement.classList.add("js");
@@ -8,19 +7,25 @@
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
-  /* Mobile nav */
-  var toggle = document.querySelector(".nav-toggle"),
-      nav = document.getElementById("site-nav");
-  if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", open);
+  /* Full-screen mobile menu */
+  var burger = document.querySelector(".burger"),
+      menu = document.getElementById("mobile-menu"),
+      closeBtn = menu ? menu.querySelector(".menu-close") : null;
+  function setMenu(open) {
+    if (!menu) return;
+    menu.classList.toggle("open", open);
+    menu.setAttribute("aria-hidden", String(!open));
+    document.body.classList.toggle("menu-open", open);
+    if (burger) burger.setAttribute("aria-expanded", String(open));
+  }
+  if (burger && menu) {
+    burger.addEventListener("click", function () { setMenu(true); });
+    if (closeBtn) closeBtn.addEventListener("click", function () { setMenu(false); });
+    menu.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") setMenu(false);
     });
-    nav.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-      }
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") setMenu(false);
     });
   }
 
@@ -47,32 +52,14 @@
     });
   }
 
-  /* Sticky header shadow + subtle hero parallax (rAF-throttled) */
-  var header = document.querySelector(".site-header"),
-      heroBg = document.querySelector(".hero-bg"),
-      ticking = false;
-  function onScroll() {
-    if (header) header.classList.toggle("scrolled", window.scrollY > 8);
-    if (heroBg && !reduced && window.scrollY < window.innerHeight) {
-      heroBg.style.transform =
-        "scale(1.08) translateY(" + (window.scrollY * 0.16) + "px)";
-    }
-    ticking = false;
-  }
-  window.addEventListener("scroll", function () {
-    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
-  }, { passive: true });
-  onScroll();
-
-  /* Animated counters (data-count, optional data-decimals / data-suffix) */
+  /* Animated counters */
   function animateCount(el) {
     var target = parseFloat(el.getAttribute("data-count")),
         decimals = parseInt(el.getAttribute("data-decimals") || "0", 10),
         suffix = el.getAttribute("data-suffix") || "",
         start = null, dur = 1300;
-    if (reduced || isNaN(target)) {
-      el.textContent = target.toFixed(decimals) + suffix; return;
-    }
+    if (isNaN(target)) return;
+    if (reduced) { el.textContent = target.toFixed(decimals) + suffix; return; }
     function step(ts) {
       if (!start) start = ts;
       var p = Math.min((ts - start) / dur, 1),
@@ -83,20 +70,15 @@
     requestAnimationFrame(step);
   }
 
-  /* Reveal-on-scroll + counters via IntersectionObserver */
   var revealEls = document.querySelectorAll(".reveal"),
       counters = document.querySelectorAll("[data-count]");
   if ("IntersectionObserver" in window && !reduced) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          en.target.classList.add("in");
-          io.unobserve(en.target);
-        }
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
       });
-    }, { threshold: 0.14, rootMargin: "0px 0px -40px 0px" });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
     revealEls.forEach(function (el) { io.observe(el); });
-
     var cio = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) { animateCount(en.target); cio.unobserve(en.target); }
