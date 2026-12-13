@@ -138,7 +138,7 @@ radial-gradient(760px 520px at 8% 90%,rgba(18,58,107,.55),transparent 70%);
 animation:heroGlow 9s ease-in-out infinite alternate}
 @keyframes heroGlow{from{opacity:.65}to{opacity:1}}
 .hero-bg{will-change:transform;transform:scale(1.08)}
-.portrait-card{margin:0;position:relative;border-radius:18px;overflow:hidden;
+.portrait-card{margin:0;position:relative;max-width:300px;width:100%;justify-self:end;border-radius:18px;overflow:hidden;
 width:min(380px,100%);justify-self:end;
 border:2px solid rgba(201,162,39,.85);box-shadow:var(--shadow-lg),0 0 0 8px rgba(255,255,255,.05);
 animation:floaty 7s ease-in-out infinite}
@@ -164,7 +164,7 @@ padding-top:30px;padding-bottom:30px;text-align:center}
 .contact-cta .direct{color:#c7d2e0}
 .contact-cta .direct a{color:#fff;font-weight:700}
 @media(max-width:900px){.hero{padding:56px 0 54px}.hero-grid{grid-template-columns:1fr;gap:36px}
-.portrait-card{max-width:400px;justify-self:start}.section{padding:44px 22px}
+.portrait-card{max-width:240px;justify-self:start}.section{padding:44px 22px}
 .site-header{padding:10px 16px;gap:10px}.logo-crest{height:44px}
 .brand{gap:9px;min-width:0}.brand-text{font-size:1rem;white-space:nowrap}
 .brand small{font-size:.54rem;letter-spacing:.1em;white-space:nowrap}
