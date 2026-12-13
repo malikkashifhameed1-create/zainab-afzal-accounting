@@ -105,3 +105,70 @@ a{color:var(--navy2)}img{max-width:100%}
 .service-photo img{height:240px}.split-img img{min-height:240px}}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+/* === v3 layer === */
+/* Layered elevation + motion (plain CSS, driven by plain JS in main.js) */
+:root{--shadow-sm:0 2px 6px rgba(10,34,64,.08),0 8px 20px rgba(10,34,64,.08);
+--shadow-md:0 4px 10px rgba(10,34,64,.10),0 16px 36px rgba(10,34,64,.14);
+--shadow-lg:0 8px 18px rgba(10,34,64,.14),0 28px 60px rgba(10,34,64,.22);
+--shadow-gold:0 6px 14px rgba(201,162,39,.28),0 18px 38px rgba(201,162,39,.22)}
+section[id]{scroll-margin-top:96px}
+.site-header{transition:box-shadow .3s ease,padding .3s ease}
+.site-header.scrolled{box-shadow:0 6px 14px rgba(10,34,64,.12),0 18px 40px rgba(10,34,64,.16)}
+.btn{box-shadow:var(--shadow-sm)}
+.btn:hover{box-shadow:var(--shadow-gold)}
+.btn-navy:hover,.btn-outline:hover{box-shadow:var(--shadow-md)}
+.card,.qual-card,.mini-card,.testi,.steps li,.faq details{box-shadow:var(--shadow-sm);
+transition:transform .3s ease,box-shadow .3s ease}
+.card:hover,.qual-card:hover,.mini-card:hover,.steps li:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.faq details[open]{box-shadow:var(--shadow-md)}
+.wa-float{box-shadow:var(--shadow-lg);transition:transform .25s ease}
+.wa-float:hover{transform:translateY(-3px)}
+/* Reveal-on-scroll (JS adds .in; no-JS/reduced-motion shows everything) */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.08s}.js .reveal.d2{transition-delay:.16s}
+.js .reveal.d3{transition-delay:.24s}.js .reveal.d4{transition-delay:.32s}
+/* Hero: portrait banner layout */
+.hero{padding:84px 0 76px}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.35fr .85fr;gap:52px;align-items:center}
+.hero-glow{position:absolute;inset:0;z-index:1;pointer-events:none;
+background:radial-gradient(640px 420px at 82% 30%,rgba(201,162,39,.20),transparent 65%),
+radial-gradient(760px 520px at 8% 90%,rgba(18,58,107,.55),transparent 70%);
+animation:heroGlow 9s ease-in-out infinite alternate}
+@keyframes heroGlow{from{opacity:.65}to{opacity:1}}
+.hero-bg{will-change:transform;transform:scale(1.08)}
+.portrait-card{margin:0;position:relative;border-radius:18px;overflow:hidden;
+width:min(380px,100%);justify-self:end;
+border:2px solid rgba(201,162,39,.85);box-shadow:var(--shadow-lg),0 0 0 8px rgba(255,255,255,.05);
+animation:floaty 7s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.portrait-card img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center}
+.portrait-plate{position:absolute;left:0;right:0;bottom:0;padding:38px 22px 18px;color:#fff;
+background:linear-gradient(transparent,rgba(6,24,46,.94) 55%)}
+.portrait-plate strong{display:block;font-family:Georgia,serif;font-size:1.35rem;letter-spacing:.04em}
+.portrait-plate span{color:var(--gold2);font-size:.86rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.hero .lead{max-width:34em}
+/* Credentials + animated counters */
+.cred-band{background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm);position:relative;z-index:3}
+.cred-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 26px;
+padding-top:30px;padding-bottom:30px;text-align:center}
+.cred-in b{display:block;font-family:Georgia,serif;font-weight:500;font-size:2.15rem;color:var(--navy)}
+.cred-in b em{font-style:normal;color:#8a6d14}
+.cred-in span{color:var(--muted);font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+/* Shorter, calmer sections */
+.section{padding:58px 22px}
+.why-short{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px;margin-top:10px}
+.why-short>div{border-top:2px solid rgba(201,162,39,.55);padding-top:18px}
+.contact-cta .cta-row{margin-bottom:8px}
+.contact-cta .direct{color:#c7d2e0}
+.contact-cta .direct a{color:#fff;font-weight:700}
+@media(max-width:900px){.hero{padding:56px 0 54px}.hero-grid{grid-template-columns:1fr;gap:36px}
+.portrait-card{max-width:400px;justify-self:start}.section{padding:44px 22px}
+.site-header{padding:10px 16px;gap:10px}.logo-crest{height:44px}
+.brand{gap:9px;min-width:0}.brand-text{font-size:1rem;white-space:nowrap}
+.brand small{font-size:.54rem;letter-spacing:.1em;white-space:nowrap}
+.nav-toggle{flex:none;padding:7px 12px}}
+@media(prefers-reduced-motion:reduce){
+.js .reveal{opacity:1;transform:none;transition:none}
+.portrait-card,.hero-glow{animation:none}.hero-bg{transform:none}}
